@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Aeropuertos - Dark Minimalist Map</title>
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Leaflet MarkerCluster CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  
+  <!-- Lucide Icons (Minimalist Icons) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Contenedor del Mapa -->
+  <div id="map"></div>
+
+  <!-- Panel Lateral Flotante (Sidebar) -->
+  <aside class="sidebar">
+    <header class="sidebar-header">
+      <div class="logo">
+        <i data-lucide="plane-takeoff"></i>
+        <h1>AeroGeo API</h1>
+      </div>
+      <p class="subtitle">Visualización y Análisis NoSQL</p>
+    </header>
+
+    <div class="sidebar-content">
+      
+      <!-- Sección 1: Detalle del Aeropuerto Seleccionado -->
+      <section class="section card-detail" id="detail-section">
+        <div class="section-title">
+          <i data-lucide="info"></i>
+          <h2>Detalle de Aeropuerto</h2>
+        </div>
+        <div id="airport-info" class="empty-state">
+          <p>Selecciona un aeropuerto en el mapa para ver sus detalles.</p>
+        </div>
+      </section>
+
+      <!-- Sección 2: Búsqueda Geoespacial Cercana -->
+      <section class="section">
+        <div class="section-title">
+          <i data-lucide="map-pin"></i>
+          <h2>Búsqueda de Cercanía</h2>
+        </div>
+        
+        <div class="form-group">
+          <label for="input-radius">Radio de búsqueda (km)</label>
+          <div class="input-with-action">
+            <input type="number" id="input-radius" value="200" min="10" max="5000">
+            <span class="unit">km</span>
+          </div>
+        </div>
+        
+        <p class="help-text">
+          <i data-lucide="mouse-pointer-click"></i>
+          Haz clic en cualquier parte del mapa para buscar aeropuertos cercanos dentro del radio.
+        </p>
+
+        <div id="nearby-results-container" class="hidden">
+          <div class="results-header">
+            <span>Resultados encontrados: <strong id="nearby-count">0</strong></span>
+            <button id="btn-clear-nearby" class="btn-text">Limpiar</button>
+          </div>
+          <ul id="nearby-list" class="results-list"></ul>
+        </div>
+      </section>
+
+      <!-- Sección 3: Ranking de Popularidad (Redis) -->
+      <section class="section">
+        <div class="section-title">
+          <i data-lucide="trending-up"></i>
+          <h2>Top Popularidad (Redis)</h2>
+        </div>
+        <div class="refresh-container">
+          <span class="timestamp" id="popularity-timestamp">Última actualización: --:--:--</span>
+          <button id="btn-refresh-popular" class="btn-icon" title="Actualizar">
+            <i data-lucide="rotate-cw"></i>
+          </button>
+        </div>
+        <ol id="popularity-list" class="ranking-list">
+          <div class="loading-state">Cargando ranking...</div>
+        </ol>
+      </section>
+
+    </div>
+  </aside>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Leaflet MarkerCluster JS -->
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>

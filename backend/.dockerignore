@@ -1,0 +1,6 @@
+node_modules
+npm-debug.log
+airports_viejo.json
+airports_viejo.json.json
+.git
+.gitignore
